@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "0.1",
+  "toolVersion": "0.1.0",
+  "inputs": [
+    {
+      "id": "in1",
+      "inputIndex": 0,
+      "path": "inputs/BC-G0-1-bom.data",
+      "fileId": "f1"
+    }
+  ],
+  "files": [
+    {
+      "id": "f1",
+      "inputId": "in1",
+      "status": "scanned",
+      "encoding": "utf8",
+      "bom": "utf8",
+      "bytesRead": 326,
+      "newlineCounts": {
+        "lf": 12,
+        "crlf": 0,
+        "cr": 0
+      },
+      "endsWithNewline": true,
+      "issueIds": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "fn1",
+      "fileId": "f1",
+      "ruleId": "encoding.utf8-bom",
+      "reviewLevel": "notice",
+      "byteOffset": 0,
+      "byteLength": 3,
+      "codePoint": null,
+      "markerClass": null
+    }
+  ],
+  "issues": [],
+  "coverage": {
+    "complete": true,
+    "reasonCodes": [],
+    "exclusions": [
+      "additional-encodings-analysis",
+      "contextual-language-analysis",
+      "directory-traversal",
+      "normalization-and-transcoding",
+      "other-unicode-markers",
+      "unicode-confusables"
+    ]
+  },
+  "summary": {
+    "inputCount": 1,
+    "acceptedInputCount": 1,
+    "omittedInputCount": 0,
+    "filesScanned": 1,
+    "filesIncomplete": 0,
+    "findingCount": 1,
+    "reviewRequiredCount": 0,
+    "issueCount": 0,
+    "bytesRead": 326
+  },
+  "fatalError": null,
+  "exitCode": 0
+}

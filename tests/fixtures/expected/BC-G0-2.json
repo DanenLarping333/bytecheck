@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "0.1",
+  "toolVersion": "0.1.0",
+  "inputs": [
+    {
+      "id": "in1",
+      "inputIndex": 0,
+      "path": "inputs/BC-G0-2-mixed-newlines.data",
+      "fileId": "f1"
+    }
+  ],
+  "files": [
+    {
+      "id": "f1",
+      "inputId": "in1",
+      "status": "scanned",
+      "encoding": "utf8",
+      "bom": "none",
+      "bytesRead": 98,
+      "newlineCounts": {
+        "lf": 1,
+        "crlf": 1,
+        "cr": 0
+      },
+      "endsWithNewline": true,
+      "issueIds": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "fn1",
+      "fileId": "f1",
+      "ruleId": "text.mixed-newlines",
+      "reviewLevel": "review-required",
+      "byteOffset": 97,
+      "byteLength": 1,
+      "codePoint": null,
+      "markerClass": null
+    }
+  ],
+  "issues": [],
+  "coverage": {
+    "complete": true,
+    "reasonCodes": [],
+    "exclusions": [
+      "additional-encodings-analysis",
+      "contextual-language-analysis",
+      "directory-traversal",
+      "normalization-and-transcoding",
+      "other-unicode-markers",
+      "unicode-confusables"
+    ]
+  },
+  "summary": {
+    "inputCount": 1,
+    "acceptedInputCount": 1,
+    "omittedInputCount": 0,
+    "filesScanned": 1,
+    "filesIncomplete": 0,
+    "findingCount": 1,
+    "reviewRequiredCount": 1,
+    "issueCount": 0,
+    "bytesRead": 98
+  },
+  "fatalError": null,
+  "exitCode": 1
+}

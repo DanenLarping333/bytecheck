@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep original G0 inputs, licenses, and provenance byte-for-byte.
+tests/fixtures/g0/** -text
+*.data binary

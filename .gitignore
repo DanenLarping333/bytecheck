@@ -1,0 +1,9 @@
+build-*/
+build/
+.cache/
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+.DS_Store

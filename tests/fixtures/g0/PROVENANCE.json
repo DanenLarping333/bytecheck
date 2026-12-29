@@ -1,0 +1,103 @@
+{
+  "purpose": "bytecheck planning evidence, not a repository or implementation",
+  "retrievedUtc": "2026-12-28T13:15:17.941175+00:00",
+  "sources": [
+    {
+      "id": "BC-G0-1",
+      "file": "inputs/BC-G0-1-bom.data",
+      "sourceUrl": "https://raw.githubusercontent.com/python/cpython/4d1651790e8348fe8d18cf487348cbf57b86d1cb/Lib/test/tokenizedata/tokenize_tests-utf8-coding-cookie-and-utf8-bom-sig.txt",
+      "resolvedUrl": "https://raw.githubusercontent.com/python/cpython/4d1651790e8348fe8d18cf487348cbf57b86d1cb/Lib/test/tokenizedata/tokenize_tests-utf8-coding-cookie-and-utf8-bom-sig.txt",
+      "project": "CPython",
+      "pinnedCommitOrVersion": "4d1651790e8348fe8d18cf487348cbf57b86d1cb",
+      "classification": "upstream regression text, not a production config",
+      "transformation": "filename/extension changed only; content byte-identical",
+      "sha256": "48110eda63bc62087a84f0fff7dfd2a7169ae7df2c0b9a30ae8d587200c79145",
+      "bytes": 326,
+      "localSource": false,
+      "licenseReferences": [
+        "licenses/CPython-LICENSE.txt"
+      ]
+    },
+    {
+      "id": "BC-G0-2",
+      "file": "inputs/BC-G0-2-mixed-newlines.data",
+      "sourceUrl": "https://github.com/DanenLarping333/whichfile/blob/4a38cf21796a880f81f72ce9b3f6ae461f483821/README.md",
+      "project": "whichfile",
+      "pinnedCommitOrVersion": "4a38cf21796a880f81f72ce9b3f6ae461f483821",
+      "classification": "controlled derived mixed-newline technical case from user-owned MIT documentation; not an observed mixed-newline incident",
+      "transformation": "Select first two nonempty line-content byte spans from commit README; join using CRLF after line1 and LF after line2. No source repository file changed.",
+      "selectedSourceByteRanges": [
+        {
+          "start": 0,
+          "length": 11
+        },
+        {
+          "start": 13,
+          "length": 84
+        }
+      ],
+      "sourceSnapshot": "sources/whichfile-README.md",
+      "sourceSha256": "cdcb58c8d595b3ac3a30154744a0839583516848f0ccb478648b94af52ee7b6b",
+      "sha256": "b5db73d8e95f0bdde8c54c4d46cc98956f8e29be699ec0f7cf8460371d11f1e3",
+      "bytes": 98,
+      "localSource": true,
+      "licenseReferences": [
+        "licenses/whichfile-MIT-LICENSE.txt"
+      ],
+      "productReuseDisposition": "Candidate for future product corpus with source MIT notice preserved; bytecheck product license and incorporation still not approved",
+      "historicalReplacement": "Replaces Pylint-derived candidate from r1/r2. No Pylint input/license bytes included in r3; historical evidence retained unchanged."
+    },
+    {
+      "id": "BC-G0-3",
+      "file": "inputs/BC-G0-3-legitimate-unicode.data",
+      "sourceUrl": "https://www.unicode.org/Public/emoji/16.0/emoji-test.txt",
+      "resolvedUrl": "https://www.unicode.org/Public/emoji/16.0/emoji-test.txt",
+      "project": "Unicode Emoji",
+      "pinnedCommitOrVersion": "16.0",
+      "classification": "official test dataset, not a collected end-user document",
+      "transformation": "filename/extension changed only; content byte-identical",
+      "sha256": "24f0c534e86cf142e2496953e8f0e46a3e702392911eddcd29c6cced85139697",
+      "bytes": 640215,
+      "localSource": false,
+      "sourceDeclaredTermsUrl": "https://www.unicode.org/terms_of_use.html",
+      "termsResolvedUrlReadAtReview": "https://www.unicode.org/copyright.html",
+      "termsReadDate": "2026-12-28",
+      "termsEvidence": "Source header references terms_of_use.html; resolved page read during review. Not an immutable terms snapshot or legal opinion.",
+      "licenseReferences": [
+        "licenses/Unicode-LICENSE.txt"
+      ]
+    },
+    {
+      "licenseFile": "licenses/CPython-LICENSE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/python/cpython/4d1651790e8348fe8d18cf487348cbf57b86d1cb/LICENSE",
+      "resolvedUrl": "https://raw.githubusercontent.com/python/cpython/4d1651790e8348fe8d18cf487348cbf57b86d1cb/LICENSE",
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "note": "Preserve exact notice; local planning evidence only. Product incorporation/license compatibility not approved."
+    },
+    {
+      "licenseFile": "licenses/Unicode-LICENSE.txt",
+      "sourceUrl": "https://www.unicode.org/license.txt",
+      "resolvedUrl": "https://www.unicode.org/license.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "note": "Preserve exact notice; local planning evidence only. Product incorporation/license compatibility not approved.",
+      "sourceDeclaredTermsUrl": "https://www.unicode.org/terms_of_use.html",
+      "termsResolvedUrlReadAtReview": "https://www.unicode.org/copyright.html",
+      "termsReadDate": "2026-12-28",
+      "termsEvidence": "Source header references terms_of_use.html; resolved page read during review. Not an immutable terms snapshot or legal opinion."
+    },
+    {
+      "licenseFile": "licenses/whichfile-MIT-LICENSE.txt",
+      "sourceUrl": "https://github.com/DanenLarping333/whichfile/blob/4a38cf21796a880f81f72ce9b3f6ae461f483821/LICENSE",
+      "pinnedCommitOrVersion": "4a38cf21796a880f81f72ce9b3f6ae461f483821",
+      "sha256": "d26fdce1cfab45969a37a62c765a877889dfe41207d0d6eab053ddf51971eb36",
+      "note": "Exact source MIT notice preserved. Not a product-license choice for bytecheck."
+    }
+  ],
+  "g0Gate": "Technical assets ready; case2 is explicitly derived, not field evidence. End-user representativeness remains partial. All bytecheck actuals not-run.",
+  "revision": "planning-evidence-r3",
+  "supersedes": "C:\\Users\\Danen\\Documents\\Codex\\2026-12-27\\tolong-lakukan-defensive-code-review-read\\outputs\\bytecheck-planning-evidence-r2-20261228T134926Z",
+  "originalEvidenceUnmodified": true,
+  "scopeStatus": "approved; implementation not authorized",
+  "sourceRetrievalTimeNote": "retrievedUtc is the original input retrieval, not a new upstream download",
+  "revisionCreatedUtc": "2026-12-29T04:43:19.937221+00:00"
+}
