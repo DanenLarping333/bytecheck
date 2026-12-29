@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows GCC / ${{ matrix.build_type }}
+    runs-on: windows-2022
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      BUILD_TYPE: ${{ matrix.build_type }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select GCC and isolated temporary directory
+        run: |
+          $compiler = 'C:\mingw64\bin\g++.exe'
+          if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) {
+            throw "The runner's preinstalled MinGW compiler was not found."
+          }
+          $compilerDirectory = Split-Path -Parent $compiler
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value $compilerDirectory
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "CXX=$compiler"
+          $testDirectory = Join-Path $env:RUNNER_TEMP ("bytecheck-" + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $testDirectory -ErrorAction Stop | Out-Null
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "TEMP=$testDirectory"
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "TMP=$testDirectory"
+      - name: Show toolchain
+        run: |
+          & $env:CXX --version
+          cmake --version
+          ninja --version
+      - name: Configure
+        run: >-
+          cmake -S . -B build -G Ninja
+          "-DCMAKE_CXX_COMPILER=$env:CXX"
+          "-DCMAKE_BUILD_TYPE=$env:BUILD_TYPE"
+          -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --verbose --timeout 45 --no-tests=error
+      - name: Verify tracked files unchanged
+        run: git diff --exit-code HEAD
+
+  ubuntu:
+    name: Ubuntu GCC / ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Debug
+            build_type: Debug
+            sanitizers: 'OFF'
+          - label: Release
+            build_type: Release
+            sanitizers: 'OFF'
+          - label: ASan-UBSan
+            build_type: Debug
+            sanitizers: 'ON'
+    defaults:
+      run:
+        shell: bash
+    env:
+      CXX: g++-13
+      BUILD_TYPE: ${{ matrix.build_type }}
+      SANITIZERS: ${{ matrix.sanitizers }}
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create isolated Linux temporary directory
+        run: |
+          test_directory="$(mktemp -d "${RUNNER_TEMP}/bytecheck-test.XXXXXXXX")"
+          printf 'TMPDIR=%s\n' "$test_directory" >> "$GITHUB_ENV"
+      - name: Show toolchain
+        run: |
+          "$CXX" --version
+          cmake --version
+          ninja --version
+      - name: Configure
+        run: >-
+          cmake -S . -B build -G Ninja
+          "-DCMAKE_CXX_COMPILER=$CXX"
+          "-DCMAKE_BUILD_TYPE=$BUILD_TYPE"
+          "-DBYTECHECK_ENABLE_SANITIZERS=$SANITIZERS"
+          -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --verbose --timeout 45 --no-tests=error
+      - name: Verify tracked files unchanged
+        run: git diff --exit-code HEAD

@@ -9,6 +9,8 @@ Read-only C++20 CLI tool for inspecting file byte representations across operati
 The v0.1 MVP is implemented and reviewed locally. This is source-only local
 validation; no hosted CI result or public release is claimed here.
 
+A Windows/Ubuntu workflow is prepared locally. See [CI scope and verification](docs/ci.md); hosted results remain unverified.
+
 | Environment | Configuration | Total cases | Pass | Fail | Skip |
 | --- | --- | --- | --- | --- | --- |
 | Windows 11, MSYS2 UCRT64 GCC 16.2.0 | Debug and Release, each | 19 | 18 | 0 | 1 |
