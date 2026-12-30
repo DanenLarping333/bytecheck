@@ -1,8 +1,10 @@
 # Continuous integration
 
-Status: workflow prepared locally. No GitHub-hosted run has been executed or
-reported successful. The current repository has no remote; this change does not
-create one or publish the project.
+Status: published on GitHub (`DanenLarping333/bytecheck`, source-only).
+Hosted GitHub Actions run `#52738626944` on commit `b92a97b` completed with
+all five jobs succeeding (`Ubuntu GCC / Debug`, `Windows GCC / Debug`,
+`Ubuntu GCC / Release`, `Windows GCC / Release`, `Ubuntu GCC / ASan-UBSan`).
+Historical local preparation notes are preserved below.
 
 The workflow in `.github/workflows/ci.yml` defines five jobs:
 
@@ -28,7 +30,7 @@ The trigger set is push to main, pull_request and workflow_dispatch. The workflo
 uses contents:read permissions, a full-SHA checkout pin, and disabled credential
 persistence. It has no install, release, deployment, package publishing, cache or
 artifact-upload step. Fixture data is never selected as a compilation target or
-executed. Hosted execution still needs an explicit later push.
+executed.
 
 Local command checks validate build/test behavior using installed Windows GCC
 and WSL Ubuntu toolchains. They cannot validate GitHub's token/event handling,

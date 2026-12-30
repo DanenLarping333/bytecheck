@@ -6,10 +6,12 @@ Read-only C++20 CLI tool for inspecting file byte representations across operati
 
 ## Development and Validation Status
 
-The v0.1 MVP is implemented and reviewed locally. This is source-only local
-validation; no hosted CI result or public release is claimed here.
-
-A Windows/Ubuntu workflow is prepared locally. See [CI scope and verification](docs/ci.md); hosted results remain unverified.
+The v0.1 MVP is published source-only on GitHub (no prebuilt binary releases).
+Hosted GitHub Actions CI run `#52738626944` on commit `b92a97b` passed all five
+jobs (`Ubuntu GCC / Debug`, `Windows GCC / Debug`, `Ubuntu GCC / Release`,
+`Windows GCC / Release`, and `Ubuntu GCC / ASan-UBSan`). See
+[CI scope and verification](docs/ci.md) for job details and local preparation
+evidence.
 
 | Environment | Configuration | Total cases | Pass | Fail | Skip |
 | --- | --- | --- | --- | --- | --- |
@@ -26,8 +28,8 @@ comparison, and complete G0 stdout/stderr/exit comparisons against independent
 frozen oracles. The three G0 cases match 3481 findings in total; they are technical
 upstream/derived controls, not three field incidents.
 
-MSVC, native Linux outside WSL, non-root Linux permission denial, privileged
-Windows file symlinks, long fuzz campaigns, and hosted CI remain unverified.
+MSVC, non-root Linux permission denial, privileged Windows file symlinks, and
+long fuzz campaigns remain unverified.
 The suite does not exhaust the planned marker, chunk-boundary, default-limit,
 EINTR, failure-injection, or alias cases.
 
