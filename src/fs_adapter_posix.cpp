@@ -143,8 +143,13 @@ class PosixFsAdapter : public FsAdapter {
     const bool is_abs = (raw[0] == '/');
     const bool had_trailing_slash = (raw.back() == '/');
 
-    ScopedFd dir_fd(openat_retry(AT_FDCWD, is_abs ? "/" : ".",
-                                 O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+#ifdef O_PATH
+    constexpr int kDirOpenFlags = O_PATH | O_DIRECTORY | O_CLOEXEC;
+#else
+    constexpr int kDirOpenFlags = O_RDONLY | O_DIRECTORY | O_CLOEXEC;
+#endif
+
+    ScopedFd dir_fd(openat_retry(AT_FDCWD, is_abs ? "/" : ".", kDirOpenFlags));
     if (dir_fd.get() < 0) {
       return {map_open_errno(errno), nullptr};
     }
@@ -169,7 +174,7 @@ class PosixFsAdapter : public FsAdapter {
     for (std::size_t i = 0U; i + 1U < tokens.size(); ++i) {
       const std::string& tok = tokens[i];
       int next_fd = openat_retry(dir_fd.get(), tok.c_str(),
-                                 O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+                                 kDirOpenFlags | O_NOFOLLOW);
       if (next_fd < 0) {
         const int err = errno;
         if (err == ELOOP) {

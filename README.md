@@ -46,7 +46,7 @@ In scope (v0.1, `policyVersion: "0.1"`, `schemaVersion: 1`):
   - `joiner` (`notice`): `U+200C`, `U+200D`
   - `invisible-tag` (`review-required`): `U+E0001`, `U+E0020..U+E007F`
 - NUL policy: NUL bytes stop inspection with `unsupported` / `nul-byte-present` (a text-policy boundary, not a UTF-16 claim).
-- No-follow component walks on POSIX (`openat` + `O_NOFOLLOW`) and Windows (`CreateFileW` + `FILE_FLAG_OPEN_REPARSE_POINT`), plus pre-probe lexical filtering for Windows UNC, extended-length, device namespaces, reserved names, ADS, and trailing spaces/dots.
+- No-follow component walks on POSIX (`openat` + `O_NOFOLLOW`, using `O_PATH` for intermediate directories on Linux so execute-only parent directories remain traversable for non-root users) and Windows (`CreateFileW` + `FILE_FLAG_OPEN_REPARSE_POINT`), plus pre-probe lexical filtering for Windows UNC, extended-length (`\\?\`), device namespaces, reserved names, ADS, and trailing spaces/dots. On Windows without OS long-path enablement, paths exceeding `MAX_PATH` (260 characters) are not prefixed with `\\?\` and fail closed as `read-failed` (exit `2`).
 - Bounded resources: 32 MiB/file, 512 MiB total physical read budget, 4096 accepted inputs, 10000 retained findings (including notices).
 - Output safety: ASCII-escaped canonical JSON, control/bidi-escaped text output, zero content snippets, and zero execution of target files.
 

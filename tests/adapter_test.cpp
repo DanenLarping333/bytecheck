@@ -786,6 +786,35 @@ BC_TEST("BC-T11b POSIX permission denied maps to access-denied") {
   BC_ASSERT_EQ(rep.issues.size(), 1U);
   BC_ASSERT_EQ(static_cast<int>(rep.issues[0].code), static_cast<int>(IssueCode::AccessDenied));
 }
+
+BC_TEST("BC-T11c POSIX execute-only 0111 parent directory remains traversable") {
+  if (::geteuid() == 0) {
+    BC_SKIP("running as root; chmod 0111 does not restrict directory read");
+  }
+  namespace fs = std::filesystem;
+  const fs::path tmp = fs::temp_directory_path() / "bytecheck_xonly_test_dir";
+  std::error_code ec;
+  fs::remove_all(tmp, ec);
+  const fs::path parent = tmp / "xonly";
+  fs::create_directories(parent, ec);
+  BC_ASSERT(!ec);
+  const fs::path target = parent / "hello.txt";
+  {
+    std::ofstream f(target, std::ios::binary);
+    f << "ok\n";
+  }
+  BC_ASSERT_EQ(::chmod(target.c_str(), 0644), 0);
+  BC_ASSERT_EQ(::chmod(parent.c_str(), 0111), 0);
+  auto adapter = create_os_fs_adapter();
+  Report rep = run_inspection({make_host_arg(target)}, *adapter);
+  ::chmod(parent.c_str(), 0755);
+  fs::remove_all(tmp, ec);
+
+  BC_ASSERT_EQ(rep.exit_code, 0);
+  BC_ASSERT_EQ(rep.issues.size(), 0U);
+  BC_ASSERT_EQ(static_cast<int>(rep.files[0].status), static_cast<int>(FileStatus::Scanned));
+  BC_ASSERT_EQ(rep.files[0].bytes_read, 3ULL);
+}
 #endif
 
 }  // namespace
