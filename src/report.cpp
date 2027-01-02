@@ -108,7 +108,7 @@ std::string escape_text_label(std::string_view s) {
     const bool is_ctrl = (cp < 0x20U) || (cp >= 0x7FU && cp <= 0x9FU);
     const bool is_bidi_or_inv =
         (cp == 0x061CU) || (cp >= 0x200BU && cp <= 0x200FU) ||
-        (cp >= 0x202AU && cp <= 0x202EU) || (cp == 0x2060U) ||
+        (cp >= 0x2028U && cp <= 0x202EU) || (cp == 0x2060U) ||
         (cp >= 0x2066U && cp <= 0x2069U) || (cp == 0xFEFFU) ||
         (cp == 0xE0001U) || (cp >= 0xE0020U && cp <= 0xE007FU);
     if (is_ctrl && cp <= 0xFFU) {

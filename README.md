@@ -9,7 +9,8 @@ Read-only C++20 CLI tool for inspecting file byte representations across operati
 The v0.1 MVP is published source-only on GitHub (no prebuilt binary releases).
 Hosted GitHub Actions CI run `#52738626944` on commit `b92a97b` passed all five
 jobs (`Ubuntu GCC / Debug`, `Windows GCC / Debug`, `Ubuntu GCC / Release`,
-`Windows GCC / Release`, and `Ubuntu GCC / ASan-UBSan`). See
+`Windows GCC / Release`, and `Ubuntu GCC / ASan-UBSan`). That run predates later
+commits, whose hosted status is not recorded here. See
 [CI scope and verification](docs/ci.md) for job details and local preparation
 evidence.
 

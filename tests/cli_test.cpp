@@ -354,7 +354,7 @@ BC_TEST("BC-T14 and BC-T15 writer, canonical JSON, and text safety") {
     rep.summary.finding_count = 0;
     rep.summary.issue_count = 1;
     // Path with ESC, U+202E RLO, and U+1F600 emoji
-    std::string weird = "a\x1B[31m\xE2\x80\xAE\xF0\x9F\x98\x80.txt";
+    std::string weird = "a\x1B[31m\xE2\x80\xAE\xF0\x9F\x98\x80\xE2\x80\xA8\xE2\x80\xA9.txt";
     rep.inputs.push_back(InputRecord{"in1", 0U, weird, "f1"});
     rep.files.push_back(FileRecord{"f1", "in1", FileStatus::Limited, Encoding::Utf8, BomKind::None, 30003U,
                                    std::nullopt, std::nullopt, {"i1"}});
@@ -375,6 +375,8 @@ BC_TEST("BC-T14 and BC-T15 writer, canonical JSON, and text safety") {
     std::string t = render_text(rep);
     BC_ASSERT(t.find('\x1B') == std::string::npos);
     BC_ASSERT(t.find("\xE2\x80\xAE") == std::string::npos);
+    BC_ASSERT(t.find("\xE2\x80\xA8") == std::string::npos);
+    BC_ASSERT(t.find("\xE2\x80\xA9") == std::string::npos);
     // Single-file cap with findingCount 0 MUST NOT say "clean"
     BC_ASSERT(t.find("clean") == std::string::npos);
     BC_ASSERT(t.find("incomplete") != std::string::npos || t.find("limited") != std::string::npos);
